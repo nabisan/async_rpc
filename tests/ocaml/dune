@@ -1,0 +1,5 @@
+(executables
+ (names golden interop)
+ (libraries async async_rpc_kernel core core_unix.command_unix)
+ (preprocess
+  (pps ppx_jane)))
