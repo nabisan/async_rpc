@@ -2,6 +2,7 @@
 
 mod connection;
 mod implementations;
+pub mod persistent;
 mod protocol;
 mod rpc;
 mod sexp;

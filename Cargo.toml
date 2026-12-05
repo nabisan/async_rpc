@@ -1,6 +1,6 @@
 [package]
 name = "async_rpc"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT"
@@ -8,8 +8,9 @@ repository = "https://github.com/nabisan/async_rpc"
 
 [dependencies]
 async_kernel = { git = "https://github.com/nabisan/async_kernel", tag = "v0.3.0" }
-async_unix = { git = "https://github.com/nabisan/async_unix", tag = "v0.1.0" }
+async_unix = { git = "https://github.com/nabisan/async_unix", tag = "v0.2.0" }
 bin_prot = { git = "https://github.com/nabisan/bin_prot", tag = "v0.3.0" }
+persistent_connection = { path = "../persistent_connection" }
 time_ns = { git = "https://github.com/nabisan/time_ns", tag = "v0.2.0" }
 
 [dev-dependencies]
@@ -28,4 +29,8 @@ missing_errors_doc = "allow"
 
 [[test]]
 name = "transcript"
+harness = false
+
+[[bench]]
+name = "reconnect"
 harness = false

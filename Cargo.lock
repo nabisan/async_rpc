@@ -13,19 +13,20 @@ dependencies = [
 
 [[package]]
 name = "async_rpc"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "async_kernel",
  "async_unix",
  "bin_prot",
  "expect_test",
+ "persistent_connection",
  "time_ns",
 ]
 
 [[package]]
 name = "async_unix"
-version = "0.1.0"
-source = "git+https://github.com/nabisan/async_unix?tag=v0.1.0#dc7b6afb2ec252020c192496a34aebfbe2631e2d"
+version = "0.2.0"
+source = "git+https://github.com/nabisan/async_unix?tag=v0.2.0#81511bba410788e81db5a74084b7b10db5f0e222"
 dependencies = [
  "async_kernel",
  "libc",
@@ -59,6 +60,14 @@ name = "libc"
 version = "0.2.191"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+
+[[package]]
+name = "persistent_connection"
+version = "0.1.0"
+dependencies = [
+ "async_kernel",
+ "time_ns",
+]
 
 [[package]]
 name = "socket2"
