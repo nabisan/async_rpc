@@ -13,13 +13,14 @@ dependencies = [
 
 [[package]]
 name = "async_rpc"
-version = "0.2.1"
+version = "0.3.0"
 dependencies = [
  "async_kernel",
  "async_unix",
  "bin_prot",
  "expect_test",
  "persistent_connection",
+ "sexp",
  "time_ns",
 ]
 
@@ -69,6 +70,20 @@ dependencies = [
  "async_kernel",
  "time_ns",
 ]
+
+[[package]]
+name = "sexp"
+version = "0.1.0"
+source = "git+https://github.com/nabisan/sexp?tag=v0.1.0#f6a126218770cd9ddb486de7d146522b1428b7d3"
+dependencies = [
+ "bin_prot",
+ "sexp_derive",
+]
+
+[[package]]
+name = "sexp_derive"
+version = "0.1.0"
+source = "git+https://github.com/nabisan/sexp?tag=v0.1.0#f6a126218770cd9ddb486de7d146522b1428b7d3"
 
 [[package]]
 name = "socket2"

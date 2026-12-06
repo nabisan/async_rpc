@@ -3,7 +3,7 @@ use std::fmt;
 
 use bin_prot::{BinRead, BinShape, BinWrite, Bytes, Full, ReadError, Reader, Shape, Writer};
 
-use crate::sexp::Sexp;
+use sexp::Sexp;
 
 pub(crate) const MAGIC: i64 = 4_411_474;
 const OTHER_MAGIC: [i64; 2] = [843_207_243, 5_521_995];
@@ -80,10 +80,10 @@ impl RpcError {
 impl fmt::Display for RpcError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            RpcError::BinIoExn(s) => write!(f, "bin_io error: {s}"),
+            RpcError::BinIoExn(s) => write!(f, "bin_io error: {s:#}"),
             RpcError::ConnectionClosed => f.write_str("connection closed"),
-            RpcError::WriteError(s) => write!(f, "write error: {s}"),
-            RpcError::UncaughtExn(s) => write!(f, "uncaught exception in peer: {s}"),
+            RpcError::WriteError(s) => write!(f, "write error: {s:#}"),
+            RpcError::UncaughtExn(s) => write!(f, "uncaught exception in peer: {s:#}"),
             RpcError::UnimplementedRpc { name, version } => {
                 write!(f, "unimplemented rpc {name} version {version}")
             }
@@ -574,7 +574,7 @@ mod tests {
         ABORT, EOF, Initial, Message, OK, QUERY, Query, QueryId, QueryOut, ResponseOut, RpcError,
         Tagged, decode, header, negotiate, read_header, read_initial, shape, untag,
     };
-    use crate::sexp::Sexp;
+    use sexp::Sexp;
 
     fn golden(kind: &str) -> HashMap<&'static str, String> {
         include_str!("../tests/golden.txt")

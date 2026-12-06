@@ -5,7 +5,6 @@ mod implementations;
 pub mod persistent;
 mod protocol;
 mod rpc;
-mod sexp;
 mod transport;
 
 pub use connection::{Config, Connection, HandshakeError, Reason};

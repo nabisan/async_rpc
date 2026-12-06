@@ -536,10 +536,10 @@ fn protocol_violations() {
     expect!(
         r#"
         Protocol(UnknownQueryId(QueryId(9)))
-        Protocol(BinIoExn(List([List([Atom("location"), Atom("connection message un-bin-io'ing")]), List([Atom("exn"), Atom("tag 9 out of range for Message")])])))
+        Protocol(BinIoExn(((location"connection message un-bin-io'ing")(exn"tag 9 out of range for Message"))))
         query 03057469636b7301010006d1f52fe20103
         subscribed Ok(Ok(QueryId(1)))
-        Protocol(BinIoExn(List([List([Atom("location"), Atom("client-side streaming_rpc response un-bin-io'ing")]), List([Atom("exn"), Atom("tag 44510 out of range for polymorphic variant")])])))
+        Protocol(BinIoExn(((location"client-side streaming_rpc response un-bin-io'ing")(exn"tag 44510 out of range for polymorphic variant"))))
         "#
     );
 }
