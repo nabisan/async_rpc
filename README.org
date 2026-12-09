@@ -1,29 +1,16 @@
 #+OPTIONS: ^:nil
 
-async_rpc: Async_rpc protocol v1/v2 for async_kernel. Rpc, One_way,
-Pipe_rpc and State_rpc over TCP or in-process pipes, byte-compatible with
-async_rpc_kernel v0.16. persistent::tcp reconnects on failure.
+async_rpc: Async_rpc protocol v1/v2 for async_kernel.
+
+Rpc, One_way, Pipe_rpc and State_rpc over TCP or in-process pipes;
+persistent::tcp reconnects on failure.
 
 Architectures: x86_64, arm64.
 
-#+begin_src rust
-const PING: Rpc<i64, i64> = Rpc::new("ping", 1);
-
-let imps = Implementations::new(vec![PING.implement(|(), x| x + 1)], OnUnknown::Continue)?;
-let server = Connection::server(&h, Transport::Tcp(r, w), &Config::default(), Rc::new(imps), ()).await?;
-let client = Connection::client(&h, Transport::Tcp(r2, w2), &Config::default()).await?;
-assert_eq!(PING.dispatch(&client, &41).await, Ok(42));
-
-let p = persistent::tcp(&h, persistent::Config::new("ping"), Config::default(), || async { Ok(addr) });
-let conn = p.connected().await.ok_or(Closed)?;
-#+end_src
-
 #+begin_src sh
 make check
-make golden    # regenerate tests/golden.txt from OCaml
-make interop   # OCaml <-> Rust over TCP, both directions
+make golden
+make interop
 #+end_src
-
-The OCaml targets need an opam switch with async; OPAM_SWITCH points at it.
 
 MIT, see LICENSE.
