@@ -1,3 +1,10 @@
+## Unreleased
+
+## Release v0.3.1
+
+- Depend on async_unix v0.3.1, which bounds an idle wait by the time left to
+  the nearest alarm.
+
 ## Release v0.3.0
 
 - `async_rpc::Sexp` re-exports `sexp::Sexp`. Atoms are bytes, so non-UTF-8
